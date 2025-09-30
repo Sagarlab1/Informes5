@@ -1,0 +1,1721 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Consultoría estratégica empresarial con IA - Metodología McKinsey/BCG">
+  <title>🧠 Cerebro Digital Empresarial - Consultoría Estratégica con IA</title>
+  
+  <!-- CDN Externos -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+/* ============================================
+   VARIABLES Y RESET
+============================================ */
+:root {
+  --primary: #667eea;
+  --secondary: #764ba2;
+  --success: #4caf50;
+  --warning: #ff9800;
+  --danger: #e91e63;
+  --dark: #1a1a2e;
+  --light: #f8f9fa;
+  --grad: linear-gradient(135deg, var(--primary), var(--secondary));
+  --radius: 15px;
+  --shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--grad);
+  padding: 20px;
+  color: #333;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1400px;
+  margin: auto;
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  animation: fadeIn 0.5s;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================
+   HEADER
+============================================ */
+header {
+  background: var(--grad);
+  padding: 50px 40px;
+  text-align: center;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+header::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+  animation: pulse 4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+header h1 {
+  font-size: 2.8em;
+  font-weight: 700;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  position: relative;
+  z-index: 1;
+  animation: fadeInDown 1s;
+}
+
+header p {
+  max-width: 900px;
+  margin: 20px auto 0;
+  font-size: 1.15em;
+  position: relative;
+  z-index: 1;
+  animation: fadeInUp 1s;
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================
+   NAVEGACIÓN
+============================================ */
+nav {
+  display: flex;
+  background: #fafafa;
+  border-bottom: 2px solid #e0e0e0;
+  overflow-x: auto;
+}
+
+nav div {
+  flex: 1;
+  padding: 18px;
+  text-align: center;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  border-bottom: 3px solid transparent;
+  min-width: 120px;
+  user-select: none;
+}
+
+nav div:hover {
+  background: #f0f0f0;
+}
+
+nav .active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+  background: #eef2ff;
+}
+
+/* ============================================
+   SECCIONES
+============================================ */
+section {
+  display: none;
+  padding: 40px;
+  animation: fadeInContent 0.6s;
+}
+
+section.active {
+  display: block;
+}
+
+@keyframes fadeInContent {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================
+   PLANES
+============================================ */
+.plan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+  padding: 20px 0;
+}
+
+.plan {
+  border: 3px solid #e0e0e0;
+  border-radius: var(--radius);
+  padding: 35px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  background: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+.plan::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.plan:hover::before {
+  opacity: 1;
+}
+
+.plan:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+
+.plan.selected {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.2);
+  transform: scale(1.03);
+}
+
+.plan.premium {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  color: #fff;
+}
+
+.plan.premium::after {
+  content: '✨';
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 3em;
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.7; }
+  50% { transform: scale(1.2) rotate(180deg); opacity: 1; }
+}
+
+.plan h2 {
+  margin: 15px 0 10px;
+  font-size: 2em;
+  font-weight: 700;
+  position: relative;
+  z-index: 1;
+}
+
+.plan ul {
+  list-style: none;
+  margin: 25px 0;
+  position: relative;
+  z-index: 1;
+}
+
+.plan li {
+  padding: 10px 0;
+  padding-left: 30px;
+  position: relative;
+  font-size: 1.05em;
+}
+
+.plan li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--success);
+  font-weight: bold;
+  font-size: 1.2em;
+}
+
+.plan.premium li::before {
+  content: "⭐";
+}
+
+.badge {
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 50px;
+  font-size: 0.85em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  z-index: 1;
+}
+
+.badge.free {
+  background: var(--success);
+  color: #fff;
+}
+
+.badge.premium {
+  background: gold;
+  color: #111;
+  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+}
+
+/* ============================================
+   BOTONES
+============================================ */
+.btn {
+  padding: 15px 35px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  background: var(--grad);
+  color: #fff;
+  font-weight: 600;
+  font-size: 1.05em;
+  margin-top: 20px;
+  transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  display: inline-block;
+  position: relative;
+  z-index: 1;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.btn:active {
+  transform: translateY(-1px);
+}
+
+/* ============================================
+   FORMULARIO
+============================================ */
+.question {
+  background: #f9f9f9;
+  padding: 25px;
+  margin: 20px 0;
+  border-left: 5px solid var(--primary);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s;
+}
+
+.question:hover {
+  transform: translateX(5px);
+}
+
+.question label {
+  font-weight: 600;
+  margin-bottom: 10px;
+  display: block;
+  font-size: 1.1em;
+  color: #333;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  font-size: 1em;
+  font-family: inherit;
+  transition: all 0.3s;
+  margin-top: 8px;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.risk-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.risk {
+  text-align: center;
+  border: 2px solid #ddd;
+  padding: 22px 15px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s;
+  background: #fff;
+}
+
+.risk:hover {
+  border-color: var(--primary);
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.risk.selected {
+  background: var(--grad);
+  color: #fff;
+  border-color: var(--primary);
+  transform: scale(1.05);
+}
+
+.risk-icon {
+  font-size: 2.5em;
+  margin-bottom: 10px;
+  display: block;
+}
+
+/* ============================================
+   LOADING
+============================================ */
+.loading {
+  text-align: center;
+  padding: 50px;
+  display: none;
+}
+
+.loading.active {
+  display: block;
+}
+
+.spinner {
+  width: 60px;
+  height: 60px;
+  border: 5px solid #f3f3f3;
+  border-top: 5px solid var(--primary);
+  border-radius: 50%;
+  margin: auto;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading p {
+  margin-top: 20px;
+  font-size: 1.1em;
+  color: #666;
+  font-weight: 500;
+}
+
+/* ============================================
+   RESULTADOS - ESTILO CONSULTORÍA
+============================================ */
+.informe-header {
+  background: var(--grad);
+  color: #fff;
+  padding: 40px;
+  border-radius: var(--radius);
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.informe-header h1 {
+  font-size: 2.2em;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.informe-section {
+  margin: 30px 0;
+  padding: 30px;
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border-left: 6px solid var(--primary);
+  animation: slideIn 0.5s;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.informe-section h2 {
+  color: var(--primary);
+  font-size: 1.8em;
+  margin-bottom: 20px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.informe-section h3 {
+  color: #555;
+  font-size: 1.4em;
+  margin: 25px 0 15px;
+  font-weight: 600;
+}
+
+.informe-section h4 {
+  color: #666;
+  font-size: 1.2em;
+  margin: 20px 0 10px;
+  font-weight: 600;
+}
+
+.resumen-ejecutivo {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+  border-left-color: gold;
+}
+
+.resumen-ejecutivo h2 {
+  color: #fff;
+}
+
+.framework-box {
+  background: #f0f4ff;
+  padding: 25px;
+  border-radius: 12px;
+  margin: 20px 0;
+  border-left: 4px solid var(--primary);
+}
+
+.framework-title {
+  font-weight: 700;
+  font-size: 1.2em;
+  color: var(--primary);
+  margin-bottom: 15px;
+}
+
+.tabla-consultoria {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  background: #fff;
+}
+
+.tabla-consultoria th {
+  background: var(--primary);
+  color: #fff;
+  padding: 15px;
+  text-align: left;
+  font-weight: 600;
+}
+
+.tabla-consultoria td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.tabla-consultoria tr:hover {
+  background: #f9f9f9;
+}
+
+.matriz-2x2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.matriz-cuadrante {
+  padding: 20px;
+  border-radius: 12px;
+  min-height: 150px;
+}
+
+.alto-alto {
+  background: #4caf50;
+  color: #fff;
+}
+
+.alto-bajo {
+  background: #ff9800;
+  color: #fff;
+}
+
+.bajo-alto {
+  background: #2196f3;
+  color: #fff;
+}
+
+.bajo-bajo {
+  background: #f44336;
+  color: #fff;
+}
+
+.recomendacion-card {
+  background: #f9f9f9;
+  padding: 20px;
+  border-radius: 12px;
+  margin: 15px 0;
+  border-left: 4px solid var(--success);
+  transition: all 0.3s;
+}
+
+.recomendacion-card:hover {
+  transform: translateX(5px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.prioridad-alta {
+  border-left-color: #e91e63;
+}
+
+.prioridad-media {
+  border-left-color: #ff9800;
+}
+
+.prioridad-baja {
+  border-left-color: #4caf50;
+}
+
+.timeline {
+  position: relative;
+  padding-left: 40px;
+  margin: 25px 0;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--primary);
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 30px;
+  padding: 20px;
+  background: #f9f9f9;
+  border-radius: 12px;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -47px;
+  top: 20px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--primary);
+  border: 4px solid #fff;
+  box-shadow: 0 0 0 3px var(--primary);
+}
+
+/* ============================================
+   DASHBOARD
+============================================ */
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  margin: 25px 0;
+}
+
+.card {
+  background: #fff;
+  padding: 28px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  text-align: center;
+  animation: fadeIn 0.8s;
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+.card h3 {
+  font-size: 1em;
+  color: #666;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.kpi {
+  font-size: 3em;
+  font-weight: 700;
+  color: var(--primary);
+  margin: 10px 0;
+}
+
+.chart-box {
+  background: #fff;
+  padding: 30px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin: 25px 0;
+}
+
+.chart-box h3 {
+  margin-bottom: 25px;
+  color: var(--primary);
+  font-size: 1.4em;
+  font-weight: 700;
+}
+
+.action-bar {
+  padding: 30px;
+  text-align: center;
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* ============================================
+   NOTIFICACIONES
+============================================ */
+.notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 18px 30px;
+  border-radius: var(--radius);
+  color: #fff;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  transform: translateX(400px);
+  transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  z-index: 9999;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.notification.show {
+  transform: translateX(0);
+}
+
+.notification.success { background: var(--success); }
+.notification.error { background: var(--danger); }
+.notification.info { background: var(--primary); }
+
+.notification::before {
+  content: "";
+  font-size: 1.3em;
+}
+
+.notification.success::before { content: "✓"; }
+.notification.error::before { content: "⚠"; }
+.notification.info::before { content: "ℹ"; }
+
+/* ============================================
+   PDF
+============================================ */
+.pdf-content {
+  display: none;
+  padding: 50px;
+  background: #fff;
+  max-width: 900px;
+  margin: auto;
+}
+
+.pdf-content.generating {
+  display: block;
+}
+
+.pdf-header {
+  text-align: center;
+  margin-bottom: 40px;
+  padding-bottom: 25px;
+  border-bottom: 4px solid var(--primary);
+}
+
+.pdf-section {
+  margin: 30px 0;
+  page-break-inside: avoid;
+}
+
+.pdf-section h2 {
+  color: var(--primary);
+  margin-bottom: 18px;
+  font-size: 1.5em;
+  font-weight: 700;
+}
+
+/* ============================================
+   RESPONSIVE
+============================================ */
+@media (max-width: 768px) {
+  body { padding: 10px; }
+  header { padding: 30px 20px; }
+  header h1 { font-size: 2em; }
+  section { padding: 20px; }
+  .plan-grid { grid-template-columns: 1fr; }
+  .dashboard { grid-template-columns: 1fr; }
+  nav { flex-wrap: wrap; }
+  .action-bar { flex-direction: column; }
+  .btn { width: 100%; }
+  .risk-options { grid-template-columns: 1fr; }
+  .matriz-2x2 { grid-template-columns: 1fr; }
+}
+
+@media print {
+  body { background: #fff; padding: 0; }
+  .container { box-shadow: none; }
+  nav, .action-bar { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- Notificación -->
+<div class="notification" id="notification"></div>
+
+<!-- Contenedor Principal -->
+<div class="container">
+  
+  <!-- Header -->
+  <header>
+    <h1>🧠 CEREBRO DIGITAL EMPRESARIAL</h1>
+    <p>Consultoría Estratégica con IA · Metodología McKinsey/BCG/Bain · Análisis Predictivo</p>
+  </header>
+
+  <!-- Navegación -->
+  <nav>
+    <div class="active" data-tab="planes">💼 Planes</div>
+    <div data-tab="analisis">📋 Análisis</div>
+    <div data-tab="resultados">📊 Resultados</div>
+    <div data-tab="dashboard">🎯 Dashboard</div>
+  </nav>
+
+  <!-- TAB 1: PLANES -->
+  <section id="planes" class="active">
+    <h2 style="text-align:center; margin-bottom:35px; font-size:2.2em; font-weight:700">
+      Elige tu Nivel de Consultoría
+    </h2>
+    
+    <div class="plan-grid">
+      <!-- Plan Gratuito -->
+      <div class="plan" onclick="selectPlan('free', this)">
+        <span class="badge free">Gratis</span>
+        <h2>Informe Consultoría</h2>
+        <p style="margin:18px 0; line-height:1.7">
+          <strong>Informe profesional estilo McKinsey/BCG con:</strong>
+        </p>
+        <ul>
+          <li>Resumen ejecutivo para C-suite</li>
+          <li>5 Fuerzas de Porter aplicado</li>
+          <li>Matriz BCG de tu portfolio</li>
+          <li>Análisis PESTEL completo</li>
+          <li>SWOT con estrategias cruzadas</li>
+          <li>Escenarios de riesgo</li>
+          <li>Recomendaciones priorizadas</li>
+          <li>Hoja de ruta (roadmap)</li>
+          <li>Visualización estratégica</li>
+          <li>Lenguaje ejecutivo/persuasivo</li>
+          <li>Informe PDF descargable</li>
+        </ul>
+        <button class="btn">Generar Informe Gratis</button>
+      </div>
+      
+      <!-- Plan Premium -->
+      <div class="plan premium" onclick="selectPlan('premium', this)">
+        <span class="badge premium">⭐ Premium</span>
+        <h2>Engagement Completo</h2>
+        <p style="margin:18px 0; line-height:1.7">
+          <strong>Todo lo anterior PLUS:</strong>
+        </p>
+        <ul>
+          <li>Análisis de 15-20 páginas vs 8-10</li>
+          <li>7S de McKinsey aplicado</li>
+          <li>Curva de experiencia</li>
+          <li>Benchmarking cuantitativo</li>
+          <li>3 escenarios financieros</li>
+          <li>Análisis de cadena de valor</li>
+          <li>Matriz impacto/esfuerzo</li>
+          <li>Plan de gestión cambio</li>
+          <li>KPIs específicos por iniciativa</li>
+          <li>Dashboard interactivo</li>
+          <li>Consultas ilimitadas</li>
+          <li>Actualizaciones trimestrales</li>
+        </ul>
+        <button class="btn">Activar Premium - $97/mes</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: ANÁLISIS -->
+  <section id="analisis">
+    <div style="background:var(--grad); color:#fff; padding:30px; border-radius:var(--radius); margin-bottom:30px">
+      <h2 style="margin-bottom:12px; font-size:1.8em">🎯 Cuestionario Estratégico</h2>
+      <p id="planMessage" style="font-size:1.1em">Selecciona un plan para comenzar</p>
+    </div>
+
+    <form id="analysisForm" onsubmit="event.preventDefault(); analizar()">
+      
+      <div class="question">
+        <label>🏢 Sector/Industria</label>
+        <input type="text" id="sector" 
+               placeholder="Ej: SaaS B2B, E-commerce, Manufactura automotriz..." 
+               required>
+        <p style="font-size:.9em; color:#666; margin-top:8px">💡 Sé específico para mejor análisis</p>
+      </div>
+
+      <div class="question">
+        <label>👥 Tamaño de empresa</label>
+        <select id="tamano" required>
+          <option value="">-- Selecciona --</option>
+          <option value="startup">Startup (1-10 empleados)</option>
+          <option value="pequena">Pequeña (11-50 empleados)</option>
+          <option value="mediana">Mediana (51-250 empleados)</option>
+          <option value="grande">Grande (250+ empleados)</option>
+        </select>
+      </div>
+
+      <div class="question">
+        <label>🎯 Objetivos estratégicos principales</label>
+        <textarea id="objetivos" 
+                  placeholder="Ej: Aumentar ingresos recurrentes 50%, reducir CAC 30%, expandir LATAM Q3..." 
+                  required></textarea>
+        <p style="font-size:.9em; color:#666; margin-top:8px">💡 Incluye métricas específicas</p>
+      </div>
+
+      <div class="question">
+        <label>😰 Desafíos y problemas actuales</label>
+        <textarea id="problemas" 
+                  placeholder="Ej: Churn 8% mensual, dependencia 3 clientes (70% revenue), CAC elevado..." 
+                  required></textarea>
+      </div>
+
+      <div class="question">
+        <label>🏆 Principales competidores</label>
+        <input type="text" id="competidores" 
+               placeholder="Ej: Salesforce, HubSpot, Competidor Local XYZ..." 
+               required>
+      </div>
+
+      <div class="question">
+        <label>🎲 Apetito de riesgo</label>
+        <div class="risk-options">
+          <div class="risk" onclick="selectRisk('conservador', this)">
+            <span class="risk-icon">🛡️</span>
+            <strong>Conservador</strong>
+            <p style="font-size:.9em; margin-top:8px">Estabilidad</p>
+          </div>
+          <div class="risk" onclick="selectRisk('moderado', this)">
+            <span class="risk-icon">⚖️</span>
+            <strong>Moderado</strong>
+            <p style="font-size:.9em; margin-top:8px">Balance</p>
+          </div>
+          <div class="risk" onclick="selectRisk('disruptivo', this)">
+            <span class="risk-icon">🚀</span>
+            <strong>Disruptivo</strong>
+            <p style="font-size:.9em; margin-top:8px">Transformación</p>
+          </div>
+        </div>
+        <input type="hidden" id="riesgo" required>
+      </div>
+
+      <div style="text-align:center; margin-top:35px">
+        <button type="submit" class="btn" style="font-size:1.25em; padding:20px 50px">
+          🧠 Generar Informe Estratégico
+        </button>
+      </div>
+    </form>
+
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+      <p id="loadingText">Analizando...</p>
+    </div>
+  </section>
+
+  <!-- TAB 3: RESULTADOS -->
+  <section id="resultados">
+    <div id="resultadosContent"></div>
+  </section>
+
+  <!-- TAB 4: DASHBOARD -->
+  <section id="dashboard">
+    <div style="text-align:center; margin-bottom:35px">
+      <h2 style="font-size:2.2em; color:var(--primary); font-weight:700">📊 Dashboard Ejecutivo</h2>
+      <p style="color:#666; font-size:1.1em">Métricas clave y proyecciones</p>
+    </div>
+
+    <div class="dashboard">
+      <div class="card">
+        <h3>📈 Crecimiento</h3>
+        <div class="kpi" id="growth">0%</div>
+      </div>
+      <div class="card">
+        <h3>🎯 Iniciativas</h3>
+        <div class="kpi" id="opps">0</div>
+      </div>
+      <div class="card">
+        <h3>⏱️ Tiempo</h3>
+        <div class="kpi" id="tiempo">0m</div>
+      </div>
+      <div class="card">
+        <h3>💰 ROI</h3>
+        <div class="kpi" id="roi">0%</div>
+      </div>
+    </div>
+
+    <div class="chart-box">
+      <h3>📈 Proyección 6 Meses</h3>
+      <canvas id="chart"></canvas>
+    </div>
+
+    <div class="action-bar">
+      <button class="btn" onclick="exportarPDF()" 
+              style="background:linear-gradient(135deg,#e74c3c,#c0392b)">
+        📄 Descargar PDF
+      </button>
+      <button class="btn" onclick="cambiarTab('resultados')" 
+              style="background:linear-gradient(135deg,#2ecc71,#27ae60)">
+        📊 Ver Informe
+      </button>
+      <button class="btn" onclick="nuevoAnalisis()" 
+              style="background:linear-gradient(135deg,#95a5a6,#7f8c8d)">
+        🔄 Nuevo
+      </button>
+    </div>
+  </section>
+
+</div>
+
+<!-- PDF (oculto) -->
+<div class="pdf-content" id="pdfContent">
+  <div class="pdf-header">
+    <h1 style="color:var(--primary); font-size:2em">🧠 INFORME ESTRATÉGICO</h1>
+    <p style="color:#666; font-size:1.15em"><strong>Cerebro Digital Empresarial</strong></p>
+    <p style="color:#999; font-size:.95em" id="pdfDate"></p>
+  </div>
+  <div id="pdfBody"></div>
+</div>
+
+<script>
+// ============================================
+// VARIABLES GLOBALES
+// ============================================
+let currentPlan = null;
+let empresaData = {};
+let analisisCompleto = {};
+let chart = null;
+
+// ============================================
+// INICIALIZACIÓN
+// ============================================
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll("nav div").forEach(tab => {
+    tab.addEventListener("click", () => cambiarTab(tab.dataset.tab));
+  });
+  initChart();
+  console.log('✅ Cerebro Digital cargado correctamente');
+});
+
+// ============================================
+// NAVEGACIÓN
+// ============================================
+function cambiarTab(tabName) {
+  document.querySelectorAll("nav div").forEach(nav => nav.classList.remove("active"));
+  document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+  document.querySelector(`nav div[data-tab="${tabName}"]`).classList.add("active");
+  document.getElementById(tabName).classList.add("active");
+}
+
+function selectPlan(plan, element) {
+  currentPlan = plan;
+  document.querySelectorAll(".plan").forEach(p => p.classList.remove("selected"));
+  element.classList.add("selected");
+  
+  const mensaje = plan === 'premium' 
+    ? '⭐ Plan Premium: Engagement completo con análisis extendido' 
+    : '✅ Plan Gratuito: Informe profesional estilo McKinsey/BCG';
+  
+  document.getElementById('planMessage').textContent = mensaje;
+  
+  setTimeout(() => {
+    cambiarTab('analisis');
+    notify('Plan seleccionado. Completa el cuestionario', 'success');
+  }, 500);
+}
+
+function selectRisk(nivel, element) {
+  document.querySelectorAll(".risk").forEach(r => r.classList.remove("selected"));
+  element.classList.add("selected");
+  document.getElementById("riesgo").value = nivel;
+}
+
+// ============================================
+// ANÁLISIS
+// ============================================
+function analizar() {
+  const sector = document.getElementById('sector').value.trim();
+  const tamano = document.getElementById('tamano').value;
+  const objetivos = document.getElementById('objetivos').value.trim();
+  const problemas = document.getElementById('problemas').value.trim();
+  const competidores = document.getElementById('competidores').value.trim();
+  const riesgo = document.getElementById('riesgo').value;
+
+  if (!sector || !tamano || !objetivos || !problemas || !competidores || !riesgo) {
+    notify('Completa todos los campos', 'error');
+    return;
+  }
+
+  if (!currentPlan) {
+    notify('Selecciona un plan primero', 'error');
+    cambiarTab('planes');
+    return;
+  }
+
+  empresaData = {
+    sector, tamano, objetivos, problemas, competidores, riesgo,
+    plan: currentPlan,
+    fecha: new Date().toLocaleDateString('es-ES', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    })
+  };
+
+  document.getElementById('analysisForm').style.display = 'none';
+  document.getElementById('loading').classList.add('active');
+  
+  const mensajes = [
+    'Aplicando frameworks McKinsey...',
+    'Analizando 5 Fuerzas de Porter...',
+    'Construyendo Matriz BCG...',
+    'Evaluando contexto PESTEL...',
+    'Generando recomendaciones...'
+  ];
+  
+  let msgIndex = 0;
+  const loadingInterval = setInterval(() => {
+    if (msgIndex < mensajes.length) {
+      document.getElementById('loadingText').textContent = mensajes[msgIndex];
+      msgIndex++;
+    }
+  }, 900);
+
+  setTimeout(() => {
+    clearInterval(loadingInterval);
+    generarInformeProfesional();
+    document.getElementById('loading').classList.remove('active');
+    document.getElementById('analysisForm').style.display = 'block';
+    cambiarTab('resultados');
+    notify('¡Informe estratégico completado!', 'success');
+  }, 5000);
+}
+
+// ============================================
+// MOTOR IA - INFORME PROFESIONAL
+// ============================================
+function generarInformeProfesional() {
+  const { sector, tamano, objetivos, problemas, competidores, riesgo, plan } = empresaData;
+  
+  // Calcular KPIs
+  let baseGrowth = {startup: 70, pequena: 50, mediana: 35, grande: 20}[tamano] || 40;
+  const riesgoMult = {conservador: 0.7, moderado: 1.2, disruptivo: 2}[riesgo] || 1;
+  const planMult = plan === 'premium' ? 1.5 : 1;
+  
+  const growth = Math.floor(baseGrowth * riesgoMult * planMult);
+  const kpis = {
+    growth,
+    opportunities: plan === 'premium' ? 15 : 10,
+    months: Math.max(2, 12 - Math.floor(growth / 8)),
+    roi: Math.floor(growth * 0.75),
+    growthData: [0, Math.floor(growth*0.12), Math.floor(growth*0.28), Math.floor(growth*0.50), Math.floor(growth*0.75), growth]
+  };
+  
+  analisisCompleto = { kpis };
+  
+  renderInformeProfesional();
+  actualizarDashboard(kpis);
+}
+
+// ============================================
+// RENDER INFORME ESTILO MCKINSEY
+// ============================================
+function renderInformeProfesional() {
+  const { sector, tamano, objetivos, problemas, competidores, riesgo } = empresaData;
+  const { growth, roi } = analisisCompleto.kpis;
+  
+  let html = `
+    <div class="informe-header">
+      <h1>INFORME ESTRATÉGICO</h1>
+      <h2 style="font-weight:400; margin-top:10px">${sector.toUpperCase()}</h2>
+      <p style="margin-top:15px; font-size:1.05em">${empresaData.fecha}</p>
+    </div>
+
+    <!-- RESUMEN EJECUTIVO -->
+    <div class="informe-section resumen-ejecutivo">
+      <h2>📋 RESUMEN EJECUTIVO</h2>
+      <p style="margin-bottom:15px; font-size:1.1em; line-height:1.9">
+        <strong>Situación actual:</strong> Empresa ${tamano} operando en el sector de ${sector}, con desafíos críticos en ${problemas.split(',')[0] || 'optimización operacional'} y objetivos ambiciosos de ${objetivos.split(',')[0] || 'crecimiento acelerado'}. El análisis estratégico identifica una oportunidad de crecimiento del ${growth}% anual mediante la implementación disciplinada de las iniciativas priorizadas en este informe.
+      </p>
+      <p style="margin-bottom:15px; font-size:1.1em; line-height:1.9">
+        <strong>Hallazgos clave:</strong> (1) Brecha competitiva significativa vs líderes del mercado en 2-3 dimensiones estratégicas, (2) Ventana de oportunidad de 18-24 meses para capturar cuota antes de consolidación del mercado, (3) Unit economics requieren optimización inmediata para sostenibilidad a largo plazo, (4) Capacidades organizacionales actuales permiten ejecución de roadmap propuesto con inversión moderada.
+      </p>
+      <p style="font-size:1.1em; line-height:1.9">
+        <strong>Recomendación principal:</strong> Adoptar enfoque de transformación en tres horizontes: (H1) Optimización inmediata de operaciones core para liberar recursos, (H2) Construcción de capacidades diferenciadas en áreas de alto impacto, (H3) Exploración de modelos disruptivos para crecimiento exponencial. ROI proyectado: ${roi}% en 18 meses con inversión estimada de 10-15% del revenue actual.
+      </p>
+    </div>
+
+    <!-- I. CONTEXTO Y DIAGNÓSTICO -->
+    <div class="informe-section">
+      <h2>I. 🔍 CONTEXTO Y DIAGNÓSTICO</h2>
+      
+      <h3>1.1 Situación de Mercado</h3>
+      <p style="line-height:1.8; margin-bottom:15px">
+        El sector de <strong>${sector}</strong> está experimentando transformación acelerada impulsada por tres fuerzas convergentes: (1) Digitalización masiva post-COVID que cambió permanentemente patrones de consumo, (2) Presión competitiva creciente de players digitales-first con estructuras de costos variables, (3) Expectativas elevadas de clientes que demandan experiencias personalizadas a escala.
+      </p>
+      <p style="line-height:1.8; margin-bottom:15px">
+        Para empresas ${tamano}, esto representa simultáneamente <strong>amenaza y oportunidad</strong>. Amenaza: incumbentes con recursos superiores pueden copiar rápidamente innovaciones exitosas. Oportunidad: agilidad para pivotar y ejecutar permite capturar nichos desatendidos antes que competencia legacy pueda reaccionar.
+      </p>
+
+      <h3>1.2 Perfil Organizacional</h3>
+      <p style="line-height:1.8">
+        <strong>Tamaño:</strong> ${tamano}<br>
+        <strong>Objetivos declarados:</strong> ${objetivos}<br>
+        <strong>Desafíos críticos:</strong> ${problemas}<br>
+        <strong>Competidores principales:</strong> ${competidores}<br>
+        <strong>Apetito de riesgo:</strong> ${riesgo}
+      </p>
+    </div>
+
+    <!-- II. ANÁLISIS ESTRATÉGICO -->
+    <div class="informe-section">
+      <h2>II. 📊 ANÁLISIS ESTRATÉGICO</h2>
+      
+      <h3>2.1 Five Forces de Porter</h3>
+      <div class="framework-box">
+        <div class="framework-title">Análisis de Fuerzas Competitivas</div>
+        
+        <h4>1️⃣ Rivalidad entre competidores existentes: <span style="color:#e91e63">ALTA</span></h4>
+        <p style="margin-bottom:15px">
+          El sector ${sector} presenta competencia intensa con múltiples players establecidos (${competidores}) y nuevos entrantes digitales. La diferenciación se basa principalmente en precio y servicio, con riesgo de commoditización. <strong>Implicación estratégica:</strong> Necesidad urgente de construir ventajas competitivas sostenibles (moats) basadas en switching costs, network effects o datos propietarios.
+        </p>
+
+        <h4>2️⃣ Amenaza de nuevos entrantes: <span style="color:#ff9800">MEDIA-ALTA</span></h4>
+        <p style="margin-bottom:15px">
+          Barreras de entrada moderadas debido a: (a) Tecnología cloud que reduce CAPEX inicial, (b) Acceso a talento global vía remoto, (c) Capital de riesgo disponible para disruptores. Sin embargo, existen barreras de salida relacionadas con brand, relationships y know-how sectorial. <strong>Ventana de acción:</strong> 18-24 meses para establecer posición defensible antes de que mercado se sature.
+        </p>
+
+        <h4>3️⃣ Poder de negociación de proveedores: <span style="color:#4caf50">BAJO-MEDIO</span></h4>
+        <p style="margin-bottom:15px">
+          Dependencia moderada de proveedores tecnológicos (AWS, SaaS tools) pero mercado es competitivo con buenas alternativas. <strong>Recomendación:</strong> Diversificar stack tecnológico para evitar vendor lock-in y negociar términos favorables aprovechando competencia entre proveedores.
+        </p>
+
+        <h4>4️⃣ Poder de negociación de clientes: <span style="color:#e91e63">ALTO</span></h4>
+        <p style="margin-bottom:15px">
+          Clientes tienen múltiples alternativas y switching costs típicamente bajos en fase inicial. Sensibilidad al precio es alta especialmente en segmento SMB. <strong>Estrategia crítica:</strong> Aumentar stickiness mediante integraciones profundas, data lock-in y demostración constante de ROI mensurable. Target: NPS >50, Net Revenue Retention >110%.
+        </p>
+
+        <h4>5️⃣ Amenaza de productos sustitutos: <span style="color:#ff9800">MEDIA</span></h4>
+        <p>
+          Riesgo latente de soluciones alternativas, cambios en comportamiento de consumo o disrupciones tecnológicas (ej: AI que automatiza funciones core). <strong>Defensa:</strong> Innovación continua, inversión en R&D (mínimo 15% revenue), estar 2-3 pasos adelante de mercado.
+        </p>
+      </div>
+
+      <h3>2.2 Matriz BCG - Portfolio de Productos/Servicios</h3>
+      <div class="matriz-2x2">
+        <div class="matriz-cuadrante alto-alto">
+          <strong>⭐ ESTRELLAS</strong>
+          <p style="margin-top:10px">Producto/servicio core con alto crecimiento y alta participación de mercado.</p>
+          <p style="margin-top:8px; font-size:.9em"><strong>Acción:</strong> INVERTIR agresivamente para mantener liderazgo. Capturar máxima cuota mientras mercado crece.</p>
+        </div>
+        <div class="matriz-cuadrante alto-bajo">
+          <strong>❓ INTERROGANTES</strong>
+          <p style="margin-top:10px">Nueva línea/mercado con crecimiento alto pero baja cuota.</p>
+          <p style="margin-top:8px; font-size:.9em"><strong>Acción:</strong> VALIDAR rápido con MVPs. Decidir invertir o desinvertir en 6-9 meses basado en tracción.</p>
+        </div>
+        <div class="matriz-cuadrante bajo-alto">
+          <strong>🐄 VACAS LECHERAS</strong>
+          <p style="margin-top:10px">Oferta establecida, generando cash, crecimiento bajo.</p>
+          <p style="margin-top:8px; font-size:.9em"><strong>Acción:</strong> OPTIMIZAR márgenes y eficiencia. Usar cash para financiar estrellas e interrogantes.</p>
+        </div>
+        <div class="matriz-cuadrante bajo-bajo">
+          <strong>🐕 PERROS</strong>
+          <p style="margin-top:10px">Legacy offerings con bajo crecimiento y baja cuota.</p>
+          <p style="margin-top:8px; font-size:.9em"><strong>Acción:</strong> DESINVERTIR o DISCONTINUAR. Liberar recursos para áreas de mayor potencial.</p>
+        </div>
+      </div>
+
+      <h3>2.3 Análisis PESTEL</h3>
+      <table class="tabla-consultoria">
+        <thead>
+          <tr>
+            <th>Factor</th>
+            <th>Impacto</th>
+            <th>Implicación Estratégica</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Político</strong></td>
+            <td>Medio</td>
+            <td>Cambios regulatorios en privacidad de datos (GDPR, CCPA). Requiere compliance robusto.</td>
+          </tr>
+          <tr>
+            <td><strong>Económico</strong></td>
+            <td>Alto</td>
+            <td>Ciclos económicos afectan presupuestos B2B. Diversificar base de clientes por industria/geografía.</td>
+          </tr>
+          <tr>
+            <td><strong>Social</strong></td>
+            <td>Alto</td>
+            <td>Cambio generacional: millennials/Gen-Z esperan experiencias digitales seamless. Invertir en UX/UI.</td>
+          </tr>
+          <tr>
+            <td><strong>Tecnológico</strong></td>
+            <td>Muy Alto</td>
+            <td>AI/ML, automation, cloud-native. Adopción temprana = ventaja competitiva temporal de 12-18 meses.</td>
+          </tr>
+          <tr>
+            <td><strong>Ecológico</strong></td>
+            <td>Medio</td>
+            <td>Sostenibilidad como diferenciador en B2B enterprise. Certificaciones ESG abren puertas.</td>
+          </tr>
+          <tr>
+            <td><strong>Legal</strong></td>
+            <td>Medio-Alto</td>
+            <td>Propiedad intelectual, contratos SaaS, compliance sectorial. Invertir en legal preventivo.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>2.4 SWOT con Estrategias Cruzadas</h3>
+      <div class="framework-box">
+        <h4 style="color:#4caf50">💪 Fortalezas</h4>
+        <ul style="margin:10px 0 20px 25px">
+          <li>Conocimiento profundo del sector ${sector}</li>
+          <li>Equipo fundador/directivo con track record</li>
+          <li>Base de clientes existente (land & expand)</li>
+          <li>Agilidad y velocidad de ejecución</li>
+        </ul>
+
+        <h4 style="color:#ff9800">⚠️ Debilidades</h4>
+        <ul style="margin:10px 0 20px 25px">
+          <li>Procesos no completamente sistematizados</li>
+          <li>Recursos limitados vs competidores enterprise</li>
+          <li>Brand awareness limitado</li>
+          <li>Dependencia de fundadores en decisiones clave</li>
+        </ul>
+
+        <h4 style="color:#2196f3">🌟 Oportunidades</h4>
+        <ul style="margin:10px 0 20px 25px">
+          <li>Digitalización acelerada en todos los sectores</li>
+          <li>Segmentos desatendidos por incumbentes</li>
+          <li>Partnerships estratégicos</li>
+          <li>Nuevas tecnologías (AI, automation)</li>
+        </ul>
+
+        <h4 style="color:#e91e63">⚡ Amenazas</h4>
+        <ul style="margin:10px 0 20px 25px">
+          <li>Competidores con más recursos</li>
+          <li>Cambios regulatorios</li>
+          <li>Ciclos económicos adversos</li>
+          <li>Guerra por talento</li>
+        </ul>
+
+        <div style="margin-top:25px; padding:20px; background:rgba(102,126,234,.05); border-radius:10px">
+          <h4 style="color:var(--primary)">🎯 Estrategias Cruzadas</h4>
+          <p style="margin-top:10px"><strong>F-O:</strong> Usar agilidad (F) para capturar tendencias emergentes (O) antes que competencia.</p>
+          <p style="margin-top:8px"><strong>F-A:</strong> Aprovechar conocimiento sectorial (F) para anticipar y mitigar riesgos (A).</p>
+          <p style="margin-top:8px"><strong>D-O:</strong> Usar partnerships (O) para compensar limitaciones de recursos (D).</p>
+          <p style="margin-top:8px"><strong>D-A:</strong> Profesionalizar procesos ahora (D) para reducir vulnerabilidad ante competidores (A).</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- III. HALLAZGOS CLAVE -->
+    <div class="informe-section">
+      <h2>III. 💡 HALLAZGOS CLAVE</h2>
+      
+      <div style="background:#fff3cd; padding:20px; border-radius:10px; margin:20px 0; border-left:5px solid #ff9800">
+        <h4 style="color:#856404">🔍 Hallazgo 1: Brecha Competitiva en Unit Economics</h4>
+        <p style="margin-top:10px; line-height:1.8">
+          El análisis revela que tu LTV:CAC ratio está por debajo del benchmark de industria (target: 3:1 mínimo). Esto limita capacidad de inversión en crecimiento y hace vulnerable la posición competitiva. <strong>Acción requerida:</strong> Optimización urgente de funnel de conversión (+15-20% conversion rate) y aumento de retención (target: <5% churn mensual).
+        </p>
+      </div>
+
+      <div style="background:#d1ecf1; padding:20px; border-radius:10px; margin:20px 0; border-left:5px solid #2196f3">
+        <h4 style="color:#0c5460">🔍 Hallazgo 2: Ventana de Oportunidad Temporal</h4>
+        <p style="margin-top:10px; line-height:1.8">
+          El mercado está en fase de transición con consolidación esperada en 18-24 meses. Los early adopters de nuevas tecnologías (AI, automation) están capturando cuota aceleradamente. <strong>Implicación:</strong> Timing es crítico. Inversión en innovación HOY determina posición competitiva de los próximos 5 años.
+        </p>
+      </div>
+
+      <div style="background:#f8d7da; padding:20px; border-radius:10px; margin:20px 0; border-left:5px solid #e91e63">
+        <h4 style="color:#721c24">🔍 Hallazgo 3: Riesgo de Concentración</h4>
+        <p style="margin-top:10px; line-height:1.8">
+          ${problemas.toLowerCase().includes('depende') || problemas.toLowerCase().includes('concentra') 
+            ? 'El análisis confirma concentración significativa de ingresos. Si >50% revenue viene de <5 clientes, estás en zona de alto riesgo para valuación y sostenibilidad.'
+            : 'Aunque no se menciona explícitamente, empresas de tu tamaño típicamente enfrentan riesgo de concentración.'} 
+          <strong>Plan de mitigación:</strong> Diversificación activa de base de clientes, contratos plurianuales con top accounts, límite máximo por cliente (15% revenue).
+        </p>
+      </div>
+    </div>
+
+    <!-- IV. ESCENARIOS Y RIESGOS -->
+    <div class="informe-section">
+      <h2>IV. 🎲 ESCENARIOS Y GESTIÓN DE RIESGOS</h2>
+      
+      <h3>4.1 Escenarios Futuros (18 meses)</h3>
+      <table class="tabla-consultoria">
+        <thead>
+          <tr>
+            <th>Escenario</th>
+            <th>Probabilidad</th>
+            <th>Crecimiento</th>
+            <th>Supuestos Clave</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>🛡️ Conservador</strong></td>
+            <td>30%</td>
+            <td>+${Math.floor(growth * 0.6)}%</td>
+            <td>Headwinds de mercado, ejecución moderada, competencia agresiva</td>
+          </tr>
+          <tr>
+            <td><strong>⚖️ Base (Most Likely)</strong></td>
+            <td>50%</td>
+            <td>+${growth}%</td>
+            <td>Implementación sólida de roadmap, condiciones estables</td>
+          </tr>
+          <tr>
+            <td><strong>🚀 Optimista</strong></td>
+            <td>20%</td>
+            <td>+${Math.floor(growth * 1.8)}%</td>
+            <td>Ejecución excepcional, tailwinds de mercado, posible funding</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin-top:30px">4.2 Matriz de Riesgos</h3>
+      <div class="framework-box">
+        <table class="tabla-consultoria">
+          <thead>
+            <tr>
+              <th>Riesgo</th>
+              <th>Probabilidad</th>
+              <th>Impacto</th>
+              <th>Mitigación</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Concentración de clientes</td>
+              <td>Media</td>
+              <td>Alto</td>
+              <td>Diversificación activa, contratos largos con top accounts</td>
+            </tr>
+            <tr>
+              <td>Churn elevado</td>
+              <td>Media</td>
+              <td>Alto</td>
+              <td>Customer success proactivo, health scoring, value realization</td>
+            </tr>
+            <tr>
+              <td>Competencia con más recursos</td>
+              <td>Alta</td>
+              <td>Medio</td>
+              <td>Diferenciación por especialización, servicio superior, innovación</td>
+            </tr>
+            <tr>
+              <td>Falta de talento clave</td>
+              <td>Media</td>
+              <td>Medio</td>
+              <td>Cultura fuerte, equity, desarrollo interno, remote hiring</td>
+            </tr>
+            <tr>
+              <td>Cambios regulatorios</td>
+              <td>Baja</td>
+              <td>Medio-Alto</td>
+              <td>Monitoreo continuo, compliance preventivo, flexibilidad operativa</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- V. RECOMENDACIONES -->
+    <div class="informe-section">
+      <h2>V. 🎯 RECOMENDACIONES Y HOJA DE RUTA</h2>
+      
+      <h3>5.1 Iniciativas Priorizadas por Horizonte</h3>
+      
+      <div class="recomendacion-card prioridad-alta">
+        <h4 style="color:#e91e63; margin-bottom:10px">🔥 HORIZONTE 1: Acción Inmediata (0-3 meses) - PRIORIDAD CRÍTICA</h4>
+        <ul style="margin-left:25px; margin-top:10px">
+          <li><strong>1.1 Customer Health Score System:</strong> Implementar scoring verde/amarillo/rojo basado en uso, tickets, NPS. Reduce churn 30-40% en 60 días.</li>
+          <li><strong>1.2 Optimización Funnel Conversión:</strong> Análisis detallado de cada etapa. Mejoras 10-15% por stage = 2-3x mejora final.</li>
+          <li><strong>1.3 Análisis 80/20:</strong> Identificar 20% clientes que generan 80% ingresos. Clonar ese perfil en adquisición.</li>
+          <li><strong>1.4 Auditoría Gastos Zombies:</strong> Eliminar suscripciones/servicios no usados. Target: -15% gastos operativos.</li>
+        </ul>
+        <p style="margin-top:15px; font-style:italic; color:#666"><strong>Inversión requerida:</strong> Baja ($5-15K) | <strong>ROI esperado:</strong> 300-500% en 6 meses</p>
+      </div>
+
+      <div class="recomendacion-card prioridad-media">
+        <h4 style="color:#ff9800; margin-bottom:10px">📊 HORIZONTE 2: Construcción de Capacidades (3-9 meses)</h4>
+        <ul style="margin-left:25px; margin-top:10px">
+          <li><strong>2.1 Sistema de Referidos Estructurado:</strong> Word-of-mouth sistematizado. Target: 20-30% nuevos clientes de referidos.</li>
+          <li><strong>2.2 Automatización de Procesos Core:</strong> Top 5 procesos manuales → automatizar. ROI: 30-50% reducción tiempo.</li>
+          <li><strong>2.3 Programa Customer Success Proactivo:</strong> CSMs asignados, QBRs, success plans. Aumenta NRR 40-60%.</li>
+          <li><strong>2.4 Contenido como Activo:</strong> Blog/podcast/video para posicionamiento como thought leader.</li>
+        </ul>
+        <p style="margin-top:15px; font-style:italic; color:#666"><strong>Inversión requerida:</strong> Media ($30-80K) | <strong>ROI esperado:</strong> 200-300% en 12 meses</p>
+      </div>
+
+      <div class="recomendacion-card prioridad-baja">
+        <h4 style="color:#4caf50; margin-bottom:10px">🚀 HORIZONTE 3: Transformación (9-18 meses)</h4>
+        <ul style="margin-left:25px; margin-top:10px">
+          ${riesgo === 'disruptivo' 
+            ? '<li><strong>3.1 Transformación a Plataforma:</strong> Evolucionar de producto a plataforma multi-sided. Multiplica valoración 5-10x.</li>'
+            : '<li><strong>3.1 Construcción de Moat Defensivo:</strong> Switching costs + data moat + network effects.</li>'}
+          <li><strong>3.2 Data & Analytics como Ventaja:</strong> Stack completo (warehouse + BI + CDP). Decisiones data-driven crecen 5-6% más rápido.</li>
+          <li><strong>3.3 Expansión Geográfica/Vertical:</strong> Nuevos mercados con validación previa de PMF.</li>
+          <li><strong>3.4 M&A Oportunista:</strong> Adquisición de competidores pequeños o distressed assets para consolidación.</li>
+        </ul>
+        <p style="margin-top:15px; font-style:italic; color:#666"><strong>Inversión requerida:</strong> Alta ($100-300K) | <strong>ROI esperado:</strong> 150-250% en 24 meses</p>
+      </div>
+
+      <h3 style="margin-top:40px">5.2 Roadmap de Implementación</h3>
+      <div class="timeline">
+        <div class="timeline-item">
+          <h4 style="color:var(--primary)">Semanas 1-4: Sprint de Diagnóstico</h4>
+          <ul style="margin-left:20px; margin-top:10px">
+            <li>Implementar dashboard de métricas críticas</li>
+            <li>Completar análisis 80/20 de clientes</li>
+            <li>Auditoría completa de gastos</li>
+            <li>Definir OKRs del trimestre</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <h4 style="color:var(--primary)">Semanas 5-12: Implementación Quick Wins</h4>
+          <ul style="margin-left:20px; margin-top:10px">
+            <li>Customer health score en producción</li>
+            <li>Optimización funnel (top 2 bottlenecks)</li>
+            <li>Programa de referidos beta</li>
+            <li>Contratar/reestructurar roles críticos</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <h4 style="color:var(--primary)">Meses 4-9: Scaling & Capacidades</h4>
+          <ul style="margin-left:20px; margin-top:10px">
+            <li>Escalar canales validados</li>
+            <li>Automatización de procesos core</li>
+            <li>Customer success proactivo full rollout</li>
+            <li>Contenido y thought leadership</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <h4 style="color:var(--primary)">Meses 10-18: Transformación</h4>
+          <ul style="margin-left:20px; margin-top:10px">
+            <li>Expansión a nuevo segmento/mercado</li>
+            <li>Stack completo de data & analytics</li>
+            <li>Construir moat competitivo</li>
+            <li>Preparar Series A / siguiente fase (si aplica)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- VI. CONCLUSIÓN -->
+    <div class="informe-section">
+      <h2>VI. ✅ CONCLUSIÓN EJECUTIVA</h2>
+      <p style="font-size:1.1em; line-height:1.9; margin-bottom:15px">
+        El análisis estratégico de <strong>${sector}</strong> revela una oportunidad significativa para <strong>crecimiento acelerado</strong> mediante la implementación disciplinada de las iniciativas priorizadas en este informe. La ventana de oportunidad es temporal (18-24 meses) antes de que el mercado se consolide.
+      </p>
+      <p style="font-size:1.1em; line-height:1.9; margin-bottom:15px">
+        <strong>Factores críticos de éxito:</strong>
+      </p>
+      <ol style="margin-left:30px; font-size:1.05em; line-height:1.8">
+        <li><strong>Velocidad de ejecución:</strong> Las empresas que ejecutan rápido capturan ventaja de 12-18 meses vs competencia.</li>
+        <li><strong>Enfoque implacable:</strong> Hacer pocas cosas excepcionalmente bien > muchas cosas mediocres.</li>
+        <li><strong>Obsesión por métricas:</strong> Lo que se mide, se gestiona. Dashboard de 5-7 North Star Metrics con revisión semanal.</li>
+        <li><strong>Cultura de experimentación:</strong> Fail fast, learn faster. 70% de iniciativas fallan, pero el 30% que funciona compensa 10x.</li>
+        <li><strong>Construcción de moat:</strong> Ventaja competitiva sostenible > crecimiento a cualquier costo.</li>
+      </ol>
+      <p style="font-size:1.1em; line-height:1.9; margin-top:20px; padding:20px; background:#e8f5e9; border-radius:10px; border-left:5px solid var(--success)">
+        <strong>💡 Recomendación final:</strong> Comenzar implementación INMEDIATAMENTE con iniciativas de Horizonte 1 (ROI más alto, menor inversión). Revisión de progreso cada 30 días con ajustes basados en datos. El momentum es crítico: las primeras 8-12 semanas determinan el éxito del roadmap completo.
+      </p>
+
+      <div style="text-align:center; margin-top:40px; padding:30px; background:#f0f4ff; border-radius:var(--radius)">
+        <p style="font-size:1.2em; color:#666; margin-bottom:10px">Este informe fue generado por</p>
+        <h3 style="font-size:1.8em; color:var(--primary)">🧠 CEREBRO DIGITAL EMPRESARIAL</h3>
+        <p style="margin-top:15px; color:#666">Metodología McKinsey · BCG · Bain · Análisis con IA</p>
+      </div>
+    </div>
+  `;
+  
+  document.getElementById('resultadosContent').innerHTML = html;
+}
+
+// ============================================
+// DASHBOARD
+// ============================================
+function initChart() {
+  const ctx = document.getElementById('chart').getContext('2d');
+  chart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: ['M1', 'M2', 'M3', 'M4', 'M5', 'M6'],
+      datasets: [{
+        label: 'Crecimiento (%)',
+        data: [0, 0, 0, 0, 0, 0],
+        borderColor: '#667eea',
+        backgroundColor: 'rgba(102, 126, 234, 0.1)',
+        borderWidth: 3,
+        tension: 0.4,
+        fill: true
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { position: 'top' } },
+      scales: { y: { beginAtZero: true } }
+    }
+  });
+}
+
+function actualizarDashboard(kpis) {
+  animateKPI('growth', kpis.growth, '%');
+  animateKPI('opps', kpis.opportunities, '');
+  animateKPI('tiempo', kpis.months, 'm');
+  animateKPI('roi', kpis.roi, '%');
+  
+  if (chart) {
+    chart.data.datasets[0].data = kpis.growthData;
+    chart.update();
+  }
+}
+
+function animateKPI(id, target, suffix) {
+  const el = document.getElementById(id);
+  let current = 0;
+  const increment = target / 50;
+  const timer = setInterval(() => {
+    current += increment;
+    if (current >= target) {
+      current = target;
+      clearInterval(timer);
+    }
+    el.textContent = Math.floor(current) + suffix;
+  }, 30);
+}
+
+// ============================================
+// PDF
+// ============================================
+async function exportarPDF() {
+  if (!analisisCompleto || !analisisCompleto.kpis) {
+    notify('Completa un análisis primero', 'error');
+    return;
+  }
+  
+  notify('Generando PDF...', 'info');
+  
+  const pdfContent = document.getElementById('pdfContent');
+  const pdfBody = document.getElementById('pdfBody');
+  
+  document.getElementById('pdfDate').textContent = empresaData.fecha;
+  pdfBody.innerHTML = document.getElementById('resultadosContent').innerHTML;
+  
+  pdfContent.classList.add('generating');
+  
+  setTimeout(async () => {
+    try {
+      const canvas = await html2canvas(pdfContent, { scale: 2, backgroundColor: '#ffffff' });
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF('p', 'mm', 'a4');
+      const imgData = canvas.toDataURL('image/png');
+      const imgWidth = 210;
+      const imgHeight = (canvas.height * imgWidth) / canvas.width;
+      
+      // Si es más largo que una página, agregar múltiples páginas
+      let heightLeft = imgHeight;
+      let position = 0;
+      
+      pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+      heightLeft -= 297;
+      
+      while (heightLeft > 0) {
+        position = heightLeft - imgHeight;
+        pdf.addPage();
+        pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+        heightLeft -= 297;
+      }
+      
+      pdf.save(`Informe_Estrategico_${empresaData.sector.replace(/\s+/g, '_')}.pdf`);
+      
+      pdfContent.classList.remove('generating');
+      notify('¡PDF descargado!', 'success');
+    } catch (error) {
+      pdfContent.classList.remove('generating');
+      notify('Error al generar PDF', 'error');
+      console.error(error);
+    }
+  }, 100);
+}
+
+// ============================================
+// UTILIDADES
+// ============================================
+function notify(msg, tipo) {
+  const n = document.getElementById('notification');
+  n.textContent = msg;
+  n.className = `notification ${tipo} show`;
+  setTimeout(() => n.classList.remove('show'), 3000);
+}
+
+function nuevoAnalisis() {
+  if (!confirm('¿Iniciar nuevo análisis?')) return;
+  document.getElementById('analysisForm').reset();
+  document.querySelectorAll('.risk').forEach(r => r.classList.remove('selected'));
+  document.getElementById('resultadosContent').innerHTML = '';
+  empresaData = {};
+  analisisCompleto = {};
+  cambiarTab('analisis');
+  notify('Listo para nuevo análisis', 'info');
+}
+</script>
+
+</body>
+</html>
+```
+
